@@ -112,7 +112,7 @@
       <p class="meta">Represented Thailand at MILSET Expo-Sciences Europe 2026 in Mantua, Italy.</p>
       <p>Cassava is a major crop in Thailand. This project explores how a photo of a plant’s leaves can help estimate its yield, using an AI application.</p>
       <p>After Thai Science Camp, the Science Society of Thailand selected me to take the project to Italy. From 18 to 23 October 2026, I presented it to an international audience in the Engineering, Computer Science and Robotics Applications category.</p>
-      <p>I also work on CassavaGuard, a related web app that screens leaf photos for four common cassava problems and shows which part of the image influenced the result. Its current model was right on 88% of 1,873 test photos from the public dataset it was built with.</p>
+      <p>I also work on CassavaGuard, a related web app that screens leaf photos for four common cassava problems and shows which part of the image influenced the result. On 1,873 test photos from its main public dataset, the current model was right 88% of the time. Photos from other sources are harder, and I’m working on that now.</p>
       <div class="learned"><h4>What I learned</h4><p>More features don’t make an AI more trustworthy. I removed the satellite and weather tools from CassavaGuard to focus on doing one thing well: reading a photo. The app also says clearly that its result is a screening aid, not a diagnosis.</p></div>
       <p><a class="go" href="https://cassavaguard-render.onrender.com/">Open CassavaGuard</a></p>
     </div>
@@ -163,17 +163,29 @@
 </section>
 
 <section class="training" id="nectec" aria-labelledby="nectec-h">
-  <figure><img loading="lazy" src="assets/nectec.jpg" width="816" height="612" alt="Norapol working at a computer in a NECTEC lab; a colleague’s face is blurred"></figure>
-  <div>
-    <h3 id="nectec-h">Research training at NECTEC</h3>
-    <p class="meta">10 March – 8 May 2026, National Science and Technology Development Agency (NSTDA)</p>
-    <p>I was selected for NSTDA’s summer research programme and trained at the National Electronics and Computer Technology Center. My topic was tuning AI models to run efficiently on edge devices, with a focus on low-power algorithms that respond in real time.</p>
-    <p>My research mentor rated the training “Good” and noted three strengths: I get hands-on quickly, act on feedback straight away, and work well with a team.</p>
+  <div class="shots">
+    <figure><img loading="lazy" src="assets/nectec.jpg" width="816" height="612" alt="Norapol working at a computer in a NECTEC lab; a colleague’s face is blurred"></figure>
+    <figure><img loading="lazy" src="assets/netra-board.jpg" width="740" height="605" alt="A small two-wheeled robot platform carrying stacked circuit boards"><figcaption>The Jetson Nano 2GB board used in the project</figcaption></figure>
   </div>
+  <div>
+    <h3 id="nectec-h">Netra-Edge: teaching a small AI model to see the road</h3>
+    <p class="meta">Research training at NECTEC, 10 March – 8 May 2026, National Science and Technology Development Agency (NSTDA)</p>
+    <p>I was selected for NSTDA’s summer research programme and trained at the National Electronics and Computer Technology Center (NECTEC).</p>
+    <p>I hand-labelled 916 images to train a first model, then used it to label new images for the next round. I filtered out weak, tiny and duplicate detections each time. After eight rounds, the dataset had grown to 25,393 images and 121,546 labelled objects in five classes: people, cars, motorcycles, bicycles and buses.</p>
+    <p>I also built a separate 131-image test set to compare the rounds. The model, YOLOv8n, was chosen to suit a small Jetson Nano board.</p>
+    <p>I presented my progress to the team every week. My research mentor rated the training “Good” and noted three strengths: I get hands-on quickly, act on feedback straight away, and work well with a team.</p>
+  </div>
+  <ol class="comb-steps five" aria-label="How the Netra-Edge dataset was built">
+    <li><strong>Label</strong> 916 images by hand</li>
+    <li><strong>Train</strong> YOLOv8n, a small detection model</li>
+    <li><strong>Predict</strong> The model labels new images</li>
+    <li><strong>Filter</strong> Drop weak, tiny and duplicate boxes</li>
+    <li><strong>Repeat</strong> Eight rounds in total</li>
+  </ol>
 </section>
 
 <section id="projects" aria-labelledby="projects-h">
-  <h2 id="projects-h">What I’m building now</h2>
+  <h2 id="projects-h">Projects</h2>
   <article class="case" id="tai">
     <div class="copy">
       <h3>Tai: my own programming language</h3>
@@ -195,6 +207,13 @@ category	total
 Books	280
 Food	140</code></pre><figcaption>A complete Tai program and its output</figcaption></figure>
   </article>
+  <article class="case" id="chemquest">
+    <div>
+      <h3>ChemQuest</h3>
+      <p>A chemistry game for Thai high-school students, built for SBW Hackathon 2026. Three playable missions cover atoms, acids and bases, and organic molecules. It tracks each skill, suggests the next mission and shows teachers where students need help. Prototype.</p>
+    </div>
+    <figure><a class="zoom" href="assets/chemquest.jpg" data-title="ChemQuest atom mission"><img loading="lazy" src="assets/chemquest.jpg" width="1019" height="876" alt="The ChemQuest atom mission in Thai: a finished carbon-12 atom with 6 protons, 6 neutrons and 6 electrons, below health bars for the player and an unstable-atom monster"></a><figcaption>The atom-building mission, in a demo account. The game is in Thai.</figcaption></figure>
+  </article>
   <dl class="projects">
     <div><dt><svg viewBox="0 0 100 86.6" aria-hidden="true"><use href="#hx" fill="#2b2a2b"/><g fill="none" stroke="#ff9a57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="43" r="21"/><circle cx="50" cy="43" r="10"/><path d="M50 43 66 28"/></g></svg>Over-Loop</dt><dd>A radar for illegal dumping and burning of hazardous waste in Thailand. It combines public reports with satellite and air-quality data to suggest where officers should look first. People make the final decision. <a href="https://github.com/34534-sys/OverLoop">View Over-Loop on GitHub</a></dd></div>
     <div><dt><svg viewBox="0 0 100 86.6" aria-hidden="true"><use href="#hx" fill="#2b2a2b"/><g fill="none" stroke="#ff9a57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 29h28v28H36zM43 29v-8M57 29v-8M43 65v-8M57 65v-8M36 36h-8M36 50h-8M72 36h-8M72 50h-8"/></g></svg>EdgeForge</dt><dd>A command-line tool that trains small AI models and turns them into C, C++, Rust or MicroPython code for microcontrollers, then checks that the generated code gives matching results. In development.</dd></div>
@@ -214,6 +233,16 @@ Food	140</code></pre><figcaption>A complete Tai program and its output</figcapti
       <div><dt>SMTE orientation and talent development camp</dt><dd>Took part with the Lower Northeastern network for the special science, mathematics, technology and environment programme, Surin, 19–20 June 2025.</dd></div>
     </dl>
   </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h">Skills</h2>
+  <ul class="skills">
+    <li><h3>AI and data</h3><p>Python, model training, dataset building</p><p>See <a href="#cassava">CassavaGuard</a> and <a href="#nectec">Netra-Edge</a></p></li>
+    <li><h3>Software</h3><p>Rust, JavaScript, TypeScript, web apps</p><p>See <a href="#tai">Tai</a>, <a href="#tpiw">TPIW</a> and <a href="#chemquest">ChemQuest</a></p></li>
+    <li><h3>Hardware</h3><p>ESP32, circuit board design</p><p>See <a href="#doz">Doz</a></p></li>
+    <li><h3>Leadership and communication</h3><p>Leading a team, presenting progress</p><p>See <a href="#tpiw">TPIW</a> and <a href="#nectec">NECTEC</a></p></li>
+  </ul>
 </section>
 
 <section class="band" id="certificates" aria-labelledby="cert-h">
